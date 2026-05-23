@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hurghada Unfolded — Your Red Sea Travel Guide</title>
+<meta name="description" content="Honest guides to Hurghada, Egypt — the best Red Sea diving, hotels, day trips, and budget tips from people who actually go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#f4ede2;
+    --paper:#fbf8f3;
+    --ink:#16242b;
+    --ink-soft:#3f5a63;
+    --sea:#0c6e83;
+    --sea-deep:#084a5a;
+    --coral:#e76f51;
+    --gold:#d9a441;
+    --line:rgba(12,110,131,.16);
+    --shadow:0 18px 50px -22px rgba(8,74,90,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Archivo',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Fraunces',serif;line-height:1.05;font-weight:600}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 26px}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,248,243,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.35rem;letter-spacing:-.01em}
+  .logo span{color:var(--sea)}
+  .nav-links{display:flex;gap:30px;font-size:.93rem;font-weight:500}
+  .nav-links a{color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--sea)}
+  .nav-cta{
+    background:var(--sea);color:#fff;padding:9px 18px;border-radius:40px;
+    font-weight:600;font-size:.88rem;transition:transform .2s,background .2s;
+  }
+  .nav-cta:hover{background:var(--sea-deep);transform:translateY(-1px)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:90px 0 80px;
+    background:
+      radial-gradient(120% 90% at 80% 0%, rgba(12,110,131,.10), transparent 55%),
+      radial-gradient(90% 70% at 0% 100%, rgba(231,111,81,.10), transparent 60%),
+      var(--paper);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sea);margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--coral)}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.1rem);letter-spacing:-.02em;margin-bottom:22px}
+  .hero h1 em{font-style:italic;color:var(--sea)}
+  .hero p{font-size:1.12rem;color:var(--ink-soft);max-width:30em;margin-bottom:30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    padding:13px 26px;border-radius:42px;font-weight:600;font-size:.95rem;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 30px -12px rgba(231,111,81,.7)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--sea);color:var(--sea)}
+  .hero-visual{
+    position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+    box-shadow:var(--shadow);
+    background:linear-gradient(160deg,#0c6e83,#0a8aa3 45%,#3bb6c4 100%);
+  }
+  .hero-visual .sun{position:absolute;top:14%;right:14%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#ffe8b8,#f6c560);box-shadow:0 0 60px 20px rgba(246,197,96,.5)}
+  .hero-visual .wave{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(8,74,90,.0),rgba(8,74,90,.55));}
+  .hero-visual .label{position:absolute;left:22px;bottom:20px;color:#fff;z-index:2}
+  .hero-visual .label b{font-family:'Fraunces',serif;font-size:1.5rem;display:block}
+  .hero-visual .label small{opacity:.85;font-size:.85rem}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-visual{display:none}}
+
+  /* WIDGET BAND */
+  .widget-band{background:var(--sea-deep);padding:34px 0}
+  .widget-card{
+    background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.35);
+    border-radius:16px;padding:30px;text-align:center;color:#eaf6f8;
+  }
+  .widget-card b{font-family:'Fraunces',serif;font-size:1.15rem;color:#fff}
+  .widget-card small{display:block;margin-top:6px;opacity:.7;font-size:.84rem}
+
+  /* SECTION HEAD */
+  .section{padding:78px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:38px;gap:20px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.9rem,3.4vw,2.5rem);letter-spacing:-.01em}
+  .sec-head p{color:var(--ink-soft);max-width:24em;font-size:.98rem}
+  .sec-tag{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:10px}
+
+  /* CARDS */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .card-img{height:190px;position:relative;overflow:hidden}
+  .card-img .cat{position:absolute;top:14px;left:14px;background:rgba(251,248,243,.92);color:var(--sea-deep);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:30px}
+  .g1{background:linear-gradient(150deg,#0c6e83,#39b3c2)}
+  .g2{background:linear-gradient(150deg,#e76f51,#f3a17e)}
+  .g3{background:linear-gradient(150deg,#d9a441,#ecc878)}
+  .card-body{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
+  .card-body h3{font-size:1.28rem;margin-bottom:10px;letter-spacing:-.01em}
+  .card-body p{color:var(--ink-soft);font-size:.94rem;margin-bottom:18px;flex:1}
+  .read-more{font-weight:600;font-size:.9rem;color:var(--sea);display:inline-flex;align-items:center;gap:7px;transition:gap .2s}
+  .card:hover .read-more{gap:12px}
+
+  /* ABOUT STRIP */
+  .about{background:var(--sand);padding:70px 0}
+  .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .about h2{font-size:clamp(1.8rem,3vw,2.3rem);margin-bottom:18px;letter-spacing:-.01em}
+  .about p{color:var(--ink-soft);margin-bottom:14px}
+  .stats{display:flex;gap:34px;margin-top:24px}
+  .stat b{font-family:'Fraunces',serif;font-size:2rem;color:var(--sea);display:block;line-height:1}
+  .stat small{color:var(--ink-soft);font-size:.84rem}
+  @media(max-width:760px){.about-inner{grid-template-columns:1fr}}
+
+  /* NEWSLETTER */
+  .news{padding:74px 0}
+  .news-card{
+    background:linear-gradient(135deg,var(--sea-deep),var(--sea));
+    border-radius:24px;padding:54px;text-align:center;color:#fff;position:relative;overflow:hidden;
+  }
+  .news-card::after{content:"";position:absolute;top:-40%;right:-10%;width:340px;height:340px;border-radius:50%;background:rgba(217,164,65,.25);filter:blur(20px)}
+  .news-card h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:12px;position:relative}
+  .news-card p{opacity:.9;max-width:30em;margin:0 auto 26px;position:relative}
+  .news-form{display:flex;gap:10px;max-width:440px;margin:0 auto;position:relative;flex-wrap:wrap;justify-content:center}
+  .news-form input{flex:1;min-width:200px;padding:14px 18px;border-radius:40px;border:none;font-family:inherit;font-size:.95rem}
+  .news-form button{background:var(--coral);color:#fff;border:none;padding:14px 26px;border-radius:40px;font-weight:600;font-family:inherit;cursor:pointer;transition:transform .2s}
+  .news-form button:hover{transform:translateY(-2px)}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#cdd9dd;padding:54px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:34px;margin-bottom:36px}
+  .foot-grid h4{font-family:'Fraunces',serif;color:#fff;font-size:1.05rem;margin-bottom:14px}
+  .foot-grid a{display:block;color:#9fb3b9;font-size:.9rem;margin-bottom:9px;transition:color .2s}
+  .foot-grid a:hover{color:#fff}
+  .foot-logo{font-family:'Fraunces',serif;font-size:1.3rem;color:#fff;margin-bottom:12px}
+  .foot-logo span{color:var(--coral)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.82rem;color:#7e9197;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .disclosure{background:rgba(255,255,255,.05);border-radius:10px;padding:14px 18px;font-size:.82rem;color:#9fb3b9;margin-bottom:30px;line-height:1.55}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo">Hurghada<span>Unfolded</span></a>
+    <div class="nav-links">
+      <a href="article-diving.html">Diving</a>
+      <a href="article-hotels.html">Hotels</a>
+      <a href="article-day-trips.html">Day Trips</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#newsletter" class="nav-cta">Get the guide</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Red Sea · Egypt</span>
+      <h1>Hurghada, <em>unfolded</em> — the honest Red Sea guide.</h1>
+      <p>Where to dive, where to sleep, and which day trips are actually worth it. No fluff, no recycled brochure copy — just what we'd tell a friend booking their first trip.</p>
+      <div class="hero-actions">
+        <a href="article-diving.html" class="btn btn-primary">Start with diving →</a>
+        <a href="article-hotels.html" class="btn btn-ghost">Find a hotel</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="sun"></div>
+      <div class="wave"></div>
+      <div class="label"><b>Giftun Island</b><small>20 min by boat from the marina</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- TRAVELPAYOUTS WIDGET SLOT (flight search) -->
+<section class="widget-band">
+  <div class="wrap">
+    <div class="widget-card" id="tp-flight-search">
+      <b>✈️ Flight search widget goes here</b>
+      <small>Paste your Travelpayouts (Aviasales / Jetradar) flight search widget embed code into the element with id="tp-flight-search". High-intent placement — visitors arriving ready to book.</small>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Where to start</span>
+        <h2>The guides people actually book from</h2>
+      </div>
+      <p>Three pillars that cover most of why people come to Hurghada — each one earns its keep with real, useful detail.</p>
+    </div>
+    <div class="grid">
+      <a href="article-diving.html" class="card">
+        <div class="card-img g1"><span class="cat">Diving</span></div>
+        <div class="card-body">
+          <h3>Diving in Hurghada: a first-timer's honest guide</h3>
+          <p>Best reefs, when to go, what a fair price looks like, and how to pick a dive center that won't cut corners on safety.</p>
+          <span class="read-more">Read the guide →</span>
+        </div>
+      </a>
+      <a href="article-hotels.html" class="card">
+        <div class="card-img g2"><span class="cat">Hotels</span></div>
+        <div class="card-body">
+          <h3>Where to stay in Hurghada: neighborhoods & best hotels</h3>
+          <p>El Dahar vs. the Marina vs. Sahl Hasheesh — which area fits your trip, plus how to find an all-inclusive that's actually good value.</p>
+          <span class="read-more">Read the guide →</span>
+        </div>
+      </a>
+      <a href="article-day-trips.html" class="card">
+        <div class="card-img g3"><span class="cat">Day Trips</span></div>
+        <div class="card-body">
+          <h3>9 Hurghada day trips worth your time (and 2 to skip)</h3>
+          <p>Giftun Island, Orange Bay, desert quad safaris, and the Luxor day trip — what's magic, what's a tourist trap, and what it costs.</p>
+          <span class="read-more">Read the guide →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-inner">
+    <div>
+      <span class="sec-tag">About this site</span>
+      <h2>We go, we take notes, we tell you the truth.</h2>
+      <p>Hurghada Unfolded started as a folder of messages we kept sending friends: "book this dive center, skip that one, this hotel area is quieter." Now it's a proper guide.</p>
+      <p>Some links here are affiliate links — if you book through them we earn a small commission at no extra cost to you. We only recommend things we'd actually use, and the price you pay is the same either way.</p>
+      <div class="stats">
+        <div class="stat"><b>40+</b><small>reefs & sites mapped</small></div>
+        <div class="stat"><b>12</b><small>hotels reviewed</small></div>
+        <div class="stat"><b>3</b><small>trips a year</small></div>
+      </div>
+    </div>
+    <div class="hero-visual" style="aspect-ratio:5/4;background:linear-gradient(150deg,#e76f51,#0c6e83)">
+      <div class="wave"></div>
+      <div class="label"><b>The desert meets the sea</b><small>Eastern Desert, just outside town</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="wrap">
+    <div class="news-card">
+      <h2>Planning a Hurghada trip?</h2>
+      <p>Get our one-page cheat sheet: best months, fair prices, and the day trips we'd book first. No spam — just the good stuff.</p>
+      <div class="news-form">
+        <input type="email" placeholder="your@email.com" aria-label="Email address">
+        <button type="button" onclick="this.textContent='Thanks! Check your inbox ✓'">Send it to me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="disclosure">
+      <strong>Affiliate disclosure:</strong> Hurghada Unfolded participates in the Travelpayouts affiliate network. Some links to flights, hotels, and tours are affiliate links, meaning we may earn a commission if you book — at no additional cost to you. This helps keep the guides free. We only recommend services we believe in.
+    </div>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Hurghada<span>Unfolded</span></div>
+        <p style="color:#9fb3b9;font-size:.9rem;max-width:26em">Honest, useful guides to the Egyptian Red Sea — diving, hotels, and day trips worth your money.</p>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <a href="article-diving.html">Diving in Hurghada</a>
+        <a href="article-hotels.html">Where to stay</a>
+        <a href="article-day-trips.html">Best day trips</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="#about">About us</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Hurghada Unfolded. All rights reserved.</span>
+      <span>Made for Red Sea travelers.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
